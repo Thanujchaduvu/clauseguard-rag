@@ -1,26 +1,48 @@
 # ClauseGuard
 
-Local policy and contract search with a role-aware evidence pipeline. Runs as one FastAPI process with embedded Chroma and SQLite. Four synthetic Northstar policies are included. No Docker or Gemini account is required.
+ClauseGuard answers questions about company policies and contracts using documents the selected role can read. Each answer cites a document, version, and page. If the search finds no sufficiently relevant evidence, ClauseGuard declines to answer.
 
-## Windows PowerShell
+The app runs locally with FastAPI, ChromaDB, and SQLite. It includes four synthetic company policies and works without Docker or a Gemini API key.
 
-Start in the clauseguard-rag folder. For a fresh checkout with 64-bit Python (tested on 3.14.5), first run
+[Quick start](#quick-start) · [Try the demo](#try-the-demo) · [Architecture](#architecture) · [HTTP API](#http-api) · [Evaluation](#evaluation)
+
+## Quick start
+
+Use Windows PowerShell with Git and 64-bit Python installed. The tested Python version is 3.14.5.
 
 ~~~powershell
+git clone https://github.com/Thanujchaduvu/clauseguard-rag.git
+cd clauseguard-rag
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ~~~
 
-For the exact tested package versions use requirements.lock in place of requirements.txt. The prepared workspace already has the environment and model files. Run
+The first run downloads both models and indexes the sample policies. Wait for **Application startup complete**, then open [ClauseGuard](http://127.0.0.1:8000) or the [interactive API docs](http://127.0.0.1:8000/docs). Press Ctrl+C to stop the server.
+
+## Try the demo
+
+Ask **“What is the executive target annual bonus?”** twice, switching roles between questions.
+
+| Selected role | Expected result with the sample policies |
+|---|---|
+| Employee | No authorized policy document covers this question. |
+| HR Admin | The executive target annual bonus is 35% of base salary. `[Executive Compensation &#124; v1.0 &#124; p.1]` |
+
+As HR Admin, open **Audit log** to compare the two requests. The role selector is for local demonstrations. Anyone who can reach the app can switch roles, so keep it on localhost.
+
+## Tests and benchmarks
+
+Run these commands from the repository root. The evaluation uses a temporary database and leaves your own documents and audit log untouched.
 
 ~~~powershell
-.\.venv\Scripts\Activate.ps1
-pytest -q
-python eval/evaluate.py
-uvicorn app.main:app --reload
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe eval/evaluate.py
 ~~~
 
-Open http://127.0.0.1:8000 or /docs for interactive API documentation. If activation is disabled, invoke .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload directly. Stop with Ctrl+C.
+## Configuration
+
+For the exact package versions used during testing, install from [requirements.lock](requirements.lock) in place of requirements.txt.
 
 Fresh installations need internet for packages and the first model download. For offline startup place the complete sentence-transformers/all-MiniLM-L6-v2 model in .models/encoder and cross-encoder/ms-marco-MiniLM-L-6-v2 in .models/ranker, including tokenizer files and model.safetensors. Both directories are ignored by Git.
 
