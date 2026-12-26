@@ -97,9 +97,3 @@ Valid questions are audited even on refusal. FastAPI rejects invalid requests be
 
 Measured locally on 15 cases in an isolated seeded store. Hit@5 checks the expected document and answer substring in the top five for ten answerable questions before gating. Leak rate counts queries with any unauthorized returned chunk. Refusal accuracy checks all 15 decisions, including three role negatives and two unrelated questions. Latency covers warmed retrieval and gating only. Vector-Only uses cosine similarity with VECTOR_THRESHOLD=0.4. No Gemini calls or generation quality scoring. These short policies yield small candidate pools. Repeat on a larger held-out corpus before choosing production thresholds.
 
-## Loom walkthrough
-
-1. Start as Employee. Ask “How many vacation days do I get?” and show the citation and timing.
-2. Ask “What is the executive target annual bonus?” Show the refusal. Switch to HR Admin and repeat to see the authorized answer.
-3. Under Documents, upload a short TXT memo twice. Show the unchanged hash, edit the file and upload again to show the version bump. Delete the memo.
-4. Open Audit log and compare the two bonus requests. Finish with the evaluation table and explain the latency trade-off.
