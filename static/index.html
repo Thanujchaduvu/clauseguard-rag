@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClauseGuard · Policy workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#1b2541;font:15px/1.55 "Segoe UI",sans-serif}header,.row,nav,form,.doc{display:flex;align-items:center;gap:12px}header{background:white;border-bottom:1px solid #dfe5ef;padding:16px max(4%,calc(50% - 590px));gap:5%;flex-wrap:wrap}strong{font-size:21px;letter-spacing:-.8px}svg{vertical-align:middle}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #dce1ee;padding:10px 14px;border-radius:10px;min-width:0}button,select{cursor:pointer}button{font-size:14px;font-weight:600}button:hover,button.active{background:#eeedff;color:#5145cd;border-color:#d4d1ff}button:disabled{opacity:.5;cursor:default}nav button{border-color:transparent;color:#66718b}label,small,.muted{font-size:13px;color:#65718b}select{font-size:14px;font-weight:600}header label{margin-left:auto}main{max-width:1220px;margin:auto;padding:30px 20px}h1{font-size:27px;letter-spacing:-.9px;margin:0}h2{font-size:17px;margin:0}p{margin:4px 0 18px}.spread{justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 310px;gap:20px}.card{border:1px solid #e0e5ef;background:white;border-radius:17px;box-shadow:0 4px 12px #28377304;overflow:hidden}.pad{padding:22px}.tag,b{display:inline-block;color:#08796c;background:#e4f8f3;padding:4px 9px;border-radius:7px;font-size:12px;font-weight:600}b{background:#efeeff;color:#5145cd}.chat{display:flex;flex-direction:column;min-height:560px}.feed{padding:24px;flex:1;max-height:58vh;overflow:auto}.welcome{text-align:center;padding:43px 0 24px}.icon{display:inline-grid;place-items:center;color:#5645d8;background:#efeeff;width:56px;height:56px;border-radius:17px}.welcome h2{font-size:24px;margin:16px 0 5px;letter-spacing:-.6px}.sample{display:flex;justify-content:space-between;margin:9px auto;width:min(100%,450px);font-weight:500;text-align:left}.sample:after{content:"↗";color:#5848da}.primary{background:#5849df;color:white;border:none;padding:12px 20px}.primary:hover{background:#4534cf;color:white}#ask{margin:18px;padding:9px;border:1px solid #ccd3e6;border-radius:15px;box-shadow:0 3px 9px #23396008}#ask:focus-within{border-color:#695bec}#ask input{flex:1;border:none;outline:none}.doc{padding:17px 0;border-bottom:1px solid #edf0f6;overflow-wrap:anywhere}.doc div{flex:1;font-weight:600;min-width:0}.doc small{display:block;font-weight:400}.doc svg{color:#6559da}.note{background:#eaf8f6;border:1px solid #ceece9;color:#206962;border-radius:14px;padding:18px;margin-top:16px;font-size:14px}.bubble{border-radius:14px;padding:14px 17px;background:#f5f7fb;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.mine{background:#5849df;color:white;width:fit-content;margin:20px 0 12px auto}.meta{color:#62708a;font-size:12px}#upload{flex-wrap:wrap;margin-bottom:16px}#upload label{display:grid;gap:6px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid #edf0f6;padding:13px;max-width:330px;overflow-wrap:anywhere}th{color:#64718b}#status{color:#944321;margin:10px 0} [hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}nav{order:3;width:100%;gap:2px;margin-top:10px}main{padding:20px 12px}.feed{padding:14px}.chat{min-height:460px}header label{font-size:0}nav button{padding:9px}.doc{flex-wrap:wrap}.pad{padding:15px}.welcome{padding:18px 0}.welcome h2{font-size:20px}#ask{margin:10px}}
+</style>
+<header><strong><svg width="34" height="36" viewBox="0 0 36 38"><path fill="#5949df" d="M18 1 34 7v11q0 12-16 19Q2 30 2 18V7Z"/><path fill="none" stroke="white" stroke-width="3" d="m10 18 6 6 11-12"/></svg> ClauseGuard</strong>
+<nav><button class="active">Policy chat</button><button>Documents</button><button>Audit log</button></nav>
+<label>View as &nbsp;<select id="role" aria-label="Role"><option value="employee">Employee</option><option value="manager">Manager</option><option value="hr_admin">HR Admin</option></select></label></header>
+<main><div class="row spread"><h1 id="heading">Policy chat</h1><span class="tag">● &nbsp; Local index</span></div>
+<div id="status" role="status"></div>
+<section class="grid"><div class="card chat">
+<div class="feed" id="feed" aria-live="polite"></div>
+<form id="ask"><input id="question" placeholder="Ask a policy question…" maxlength="1500" required aria-label="Question"><button class="primary">Send ↑</button></form></div>
+<aside><div class="card pad"><div class="row spread"><h2>Available sources</h2><b id="count"></b></div><div id="sources"></div><br><button id="manage">View documents →</button></div>
+<div class="note"><h2>Role-based access</h2>Only documents available to your selected role are searched. Switching roles clears the chat.</div></aside></section>
+<section hidden><form id="upload" class="card pad">
+<label>Policy file · 10 MiB max<input type="file" name="file" accept=".pdf,.txt,.md" required></label>
+<label>Access level<select name="access_level"><option>public</option><option selected>employee</option><option>manager</option><option>hr_admin</option></select></label>
+<label>Department<input name="department" maxlength="80" required placeholder="Operations"></label>
+<label>Version<input name="version" size="6" value="1.0" required></label><button class="primary">Upload</button></form>
+<div class="card pad"><h2>Document registry</h2><div id="registry"></div></div></section>
+<section hidden><div class="card pad" style="overflow:auto" id="logs"></div></section>
+</main>
+<template id="intro"><div class="welcome"><div class="icon"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h22v19H14l-9 6Z" stroke-linejoin="round"/><path d="M10 11h12m-12 5h8"/></svg></div><h2>What would you like to know?</h2><p class="muted">Ask about company policies and get answers with citations.</p></div></template>
+<script>
+const $=id=>document.getElementById(id),role=$('role'),feed=$('feed'),tabs=[...document.querySelectorAll('nav button')]
+let epoch=0,view=0
+const admin=()=>role.value==='hr_admin'
+function add(parent,tag,text,cls=''){let el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el}
+async function api(url,options){
+ const r=await fetch('/api/'+url,options),data=await r.json()
+ if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Check the submitted fields.')
+ return data
+}
+function showError(e){$('status').textContent=e.message}
+function reset(){
+ epoch++;feed.replaceChildren($('intro').content.cloneNode(true));$('question').value='';$('ask').querySelector('button').disabled=false
+ for(let q of ['How many vacation days do I get?', 'What are the core hours for remote work?',admin()?'What is the executive target annual bonus?':role.value==='manager'?'How often is production access reviewed?':'How much can I claim for home office equipment?']){
+ add(feed.firstElementChild,'button',q,'sample').onclick=()=>{$('question').value=q;$('ask').requestSubmit()}}
+ openTab(0)
+}
+async function openTab(i){
+ view=i;const id=epoch;$('status').textContent='';$('heading').textContent=tabs[i].textContent
+ tabs.forEach((t,j)=>t.classList.toggle('active',i===j));document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==i)
+ $('upload').hidden=!admin()
+ try{
+ if(i===2){
+ const box=$('logs');box.replaceChildren()
+ if(!admin()){box.textContent='Switch to HR Admin to inspect the audit log.';return}
+ const rows=await api('audit-logs?role='+role.value);if(epoch!==id)return
+ let table=add(box,'table',''),head=add(table,'tr','')
+ for(let title of ['Local time','Role','Question','Result','Score','Latency','Document IDs','Tokens in/out'])add(head,'th',title)
+ for(let r of rows){let tr=add(table,'tr','');for(let v of [new Date(r.timestamp).toLocaleString(),r.role,r.query,r.refused?'Refused':'Answered',r.top_score?.toFixed(3)??'—',r.latency_ms+' ms',r.retrieved_doc_ids.join(', '),r.input_tokens+' / '+r.output_tokens])add(tr,'td',v)}
+ if(!rows.length)add(box,'p','No questions logged yet.');return}
+ const docs=await api('documents?role='+role.value);if(epoch!==id)return
+ $('count').textContent=docs.length
+ for(let target of ['sources','registry']){
+ let box=$(target);box.replaceChildren()
+ if(!docs.length)add(box,'p','No documents available.')
+ for(let d of docs){
+ let row=add(box,'div','','doc'),info=add(row,'div',target==='sources'?d.filename.replace(/\.[^.]+$/,'').replaceAll('_',' '):d.filename)
+ add(info,'small',d.department+' · v'+d.version+(target==='registry'?' · SHA-256 '+d.sha256.slice(0,12)+' · '+new Date(d.updated_at).toLocaleString():''))
+ add(row,'b',d.access_level)
+ if(admin()&&target==='registry')add(row,'button','Delete').onclick=async()=>{if(confirm('Delete '+d.filename+'?'))try{await api('documents/'+d.doc_id+'?role='+role.value,{method:'DELETE'});if(id===epoch)openTab(1)}catch(e){showError(e)}}
+ }}
+ if(i===1&&!admin())$('status').textContent='HR Admin can upload and delete documents.'
+ }catch(e){showError(e)}
+}
+tabs.forEach((b,i)=>b.onclick=()=>openTab(i));role.onchange=reset;$('manage').onclick=()=>openTab(1)
+$('upload').onsubmit=async e=>{
+ e.preventDefault();const data=new FormData(e.target),id=epoch;data.set('role',role.value)
+ $('status').textContent='Indexing…'
+ try{const result=await api('documents',{method:'POST',body:data});if(id===epoch){await openTab(view);$('status').textContent=result.status;e.target.reset()}}catch(err){showError(err)}
+}
+$('ask').onsubmit=async e=>{
+ e.preventDefault();let query=$('question').value.trim(),btn=e.target.querySelector('button'),id=epoch
+ if(!query||btn.disabled)return
+ btn.disabled=true;feed.querySelector('.welcome')?.remove();$('question').value=''
+ add(feed,'div',query,'bubble mine');let box=add(feed,'div','Searching authorized sources…','bubble');feed.scrollTop=feed.scrollHeight
+ try{
+ let r=await api('query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,role:role.value})})
+ if(id!==epoch)return
+ box.replaceChildren();for(let part of r.answer.split(/(\[[^\]\n]+ \| v[\d.]+ \| p\.\d+\])/g))add(box,part.startsWith('[')?'b':'span',part)
+ let t=r.breakdown_ms
+ add(feed,'div',r.mode+' · '+(r.confidence*100).toFixed(1)+'% confidence · '+r.latency_ms+' ms total · retrieval '+t.retrieval+' / rerank '+t.rerank+' / generation '+t.generation+' ms','meta')
+ }catch(err){box.textContent=err.message}finally{if(id===epoch){btn.disabled=false;feed.scrollTop=feed.scrollHeight}}
+}
+reset()
+</script></html>

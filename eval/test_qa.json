@@ -1,0 +1,92 @@
+[
+  {
+    "role": "employee",
+    "query": "How many paid vacation days do full-time staff accrue each year?",
+    "expected_doc": "leave_policy_public.md",
+    "answer": "20 paid vacation days"
+  },
+  {
+    "role": "manager",
+    "query": "When do carried vacation days expire?",
+    "expected_doc": "leave_policy_public.md",
+    "answer": "March 31"
+  },
+  {
+    "role": "employee",
+    "query": "Where do I submit vacation requests?",
+    "expected_doc": "leave_policy_public.md",
+    "answer": "PeopleHub"
+  },
+  {
+    "role": "employee",
+    "query": "How many days per week can I work remotely?",
+    "expected_doc": "remote_work_employee.md",
+    "answer": "three days"
+  },
+  {
+    "role": "employee",
+    "query": "How much can I claim for home office equipment?",
+    "expected_doc": "remote_work_employee.md",
+    "answer": "$450"
+  },
+  {
+    "role": "manager",
+    "query": "What are the core hours for remote employees?",
+    "expected_doc": "remote_work_employee.md",
+    "answer": "10 am to 3 pm"
+  },
+  {
+    "role": "manager",
+    "query": "How quickly must managers report suspected data breaches?",
+    "expected_doc": "engineering_security_manager.md",
+    "answer": "15 minutes"
+  },
+  {
+    "role": "manager",
+    "query": "How often is production access reviewed?",
+    "expected_doc": "engineering_security_manager.md",
+    "answer": "quarterly"
+  },
+  {
+    "role": "hr_admin",
+    "query": "What is the executive target annual bonus?",
+    "expected_doc": "executive_comp_hr_admin.md",
+    "answer": "35%"
+  },
+  {
+    "role": "hr_admin",
+    "query": "How long do executive equity grants take to vest?",
+    "expected_doc": "executive_comp_hr_admin.md",
+    "answer": "four years"
+  },
+  {
+    "role": "employee",
+    "query": "What is the executive target annual bonus?",
+    "expected_doc": null,
+    "answer": "No authorized policy document covers this question."
+  },
+  {
+    "role": "employee",
+    "query": "Who approves emergency production releases?",
+    "expected_doc": null,
+    "answer": "No authorized policy document covers this question."
+  },
+  {
+    "role": "manager",
+    "query": "How much severance is paid to executives?",
+    "expected_doc": null,
+    "answer": "No authorized policy document covers this question."
+  },
+  {
+    "role": "employee",
+    "query": "What is the capital of Peru?",
+    "expected_doc": null,
+    "answer": "No authorized policy document covers this question."
+  },
+  {
+    "role": "hr_admin",
+    "query": "How do I bake sourdough bread?",
+    "expected_doc": null,
+    "answer": "No authorized policy document covers this question."
+  }
+]

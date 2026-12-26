@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]
+python-multipart
+python-dotenv
+chromadb>=1.3
+rank-bm25
+sentence-transformers>=5
+pypdf
+google-genai
+pytest
+httpx
